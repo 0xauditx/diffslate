@@ -1,0 +1,7 @@
+/build/
+/bin/
+/diffslate
+*.test
+*.out
+coverage.*
+.DS_Store
