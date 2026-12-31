@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t-arch-l d-arch-l">
+  <title id="t-arch-l">Diffslate Architecture</title>
+  <desc id="d-arch-l">Diffslate reads local Git diffs, separates AST-identical noise, builds a symbol- and hunk-level dependency graph to avoid package super-node collapse, partitions changes into connected clusters and isolated side-quests, and offers reversible local stage, drop, and undo actions.</desc>
+  <defs>
+    <linearGradient id="bg-al" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="center-al" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <marker id="arr-al" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arr-ind-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="420" rx="16" fill="url(#bg-al)" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Column headers -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#64748B">
+    <text x="40" y="40">LOCAL GIT INPUTS</text>
+    <text x="600" y="40" text-anchor="middle" fill="#4338CA">DIFFSLATE LOCAL ENGINE · SINGLE BINARY · 0 LLM · OFFLINE</text>
+    <text x="1160" y="40" text-anchor="end">REVERSIBLE ACTIONS</text>
+  </g>
+
+  <!-- Left column -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+    <rect x="36" y="68" width="236" height="118" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="100" font-size="16.5" font-weight="700" fill="#0F172A">Working Tree Edits</text>
+    <text x="56" y="124" font-size="13" fill="#475569">Claude Code · Codex · Cursor</text>
+    <rect x="56" y="140" width="196" height="28" rx="6" fill="#F1F5F9"/>
+    <text x="68" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#334155">diffslate</text>
+
+    <rect x="36" y="210" width="236" height="118" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="242" font-size="16.5" font-weight="700" fill="#0F172A">Branch &amp; PR Ranges</text>
+    <text x="56" y="266" font-size="13" fill="#475569">Pre-push scope verification</text>
+    <rect x="56" y="282" width="196" height="28" rx="6" fill="#F1F5F9"/>
+    <text x="68" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#334155">diffslate main...HEAD</text>
+  </g>
+
+  <!-- Center box -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+    <rect x="332" y="60" width="536" height="276" rx="16" fill="url(#center-al)" stroke="#4F46E5" stroke-width="2"/>
+
+    <rect x="354" y="82" width="238" height="108" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <text x="370" y="109" font-size="14.5" font-weight="700" fill="#0F172A">1. AST Noise Filter</text>
+    <text x="370" y="132" font-size="12.5" fill="#475569">Normalizes formatting, comments</text>
+    <text x="370" y="150" font-size="12.5" fill="#475569">&amp; reordered imports (zero LLM)</text>
+    <text x="370" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#4338CA">Always expandable to raw diff</text>
+
+    <rect x="608" y="82" width="238" height="108" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <text x="624" y="109" font-size="14.5" font-weight="700" fill="#0F172A">2. Symbol &amp; Hunk Graph</text>
+    <text x="624" y="132" font-size="12.5" fill="#475569">Links modified symbols via calls,</text>
+    <text x="624" y="150" font-size="12.5" fill="#475569">types &amp; source↔test pairings</text>
+    <text x="624" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#4338CA">Avoids package super-nodes</text>
+
+    <rect x="354" y="206" width="238" height="108" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <text x="370" y="233" font-size="14.5" font-weight="700" fill="#0F172A">3. Component Splitter</text>
+    <text x="370" y="256" font-size="12.5" fill="#475569">Carves primary connected clusters</text>
+    <text x="370" y="274" font-size="12.5" fill="#475569">from 0-edge isolated side-quests</text>
+    <text x="370" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#B45309">Tier badge + unresolved count</text>
+
+    <rect x="608" y="206" width="238" height="108" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <text x="624" y="233" font-size="14.5" font-weight="700" fill="#0F172A">4. Watchlist Scanner</text>
+    <text x="624" y="256" font-size="12.5" fill="#475569">Flags removed/skipped tests,</text>
+    <text x="624" y="274" font-size="12.5" fill="#475569">lint bypasses &amp; contract changes</text>
+    <text x="624" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#B91C1C">Objective diffs · 0 AI verdicts</text>
+  </g>
+
+  <!-- Right column -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+    <rect x="928" y="68" width="236" height="118" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="948" y="98" font-size="16.5" font-weight="700" fill="#0F172A">Cluster Control</text>
+    <rect x="948" y="112" width="196" height="26" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="958" y="129" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#047857">diffslate stage C1</text>
+    <rect x="948" y="146" width="196" height="26" rx="6" fill="#FFFBEB" stroke="#FCD34D"/>
+    <text x="958" y="163" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#B45309">diffslate drop C2 · undo</text>
+
+    <rect x="928" y="210" width="236" height="118" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="948" y="240" font-size="16.5" font-weight="700" fill="#0F172A">Review &amp; Gate</text>
+    <rect x="948" y="254" width="196" height="26" rx="6" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="958" y="271" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#4338CA">diffslate --ui (offline)</text>
+    <rect x="948" y="288" width="196" height="26" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="958" y="305" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#334155">diffslate check / export</text>
+  </g>
+
+  <!-- Connectors -->
+  <g fill="none" stroke-width="2">
+    <path d="M272 127 H324" stroke="#64748B" marker-end="url(#arr-al)"/>
+    <path d="M272 269 H324" stroke="#64748B" marker-end="url(#arr-al)"/>
+    <path d="M868 127 H920" stroke="#4F46E5" marker-end="url(#arr-ind-l)"/>
+    <path d="M868 269 H920" stroke="#4F46E5" marker-end="url(#arr-ind-l)"/>
+  </g>
+
+  <!-- Bottom strip -->
+  <line x1="36" y1="364" x2="1164" y2="364" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="600" y="394" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="2" fill="#475569">SYMBOL-LEVEL CLUSTERING  ·  ZERO CLOUD UPLOAD  ·  AUTO-SAVED UNDO SNAPSHOTS</text>
+</svg>
